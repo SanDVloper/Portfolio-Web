@@ -1,8 +1,7 @@
-"use client";
-
 import React from "react";
-import { motion } from "framer-motion";
-import { Mail, MapPin, Send } from "lucide-react";
+import * as motion from "framer-motion/client"; 
+import { Mail, MapPin } from "lucide-react";
+import ContactForm from "./contactForm"; 
 
 const Contact = () => {
   return (
@@ -48,33 +47,15 @@ const Contact = () => {
               </div>
             </div>
           </motion.div>
+
           <motion.div 
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             className="bg-cyber-dark/50 backdrop-blur-xl p-8 rounded-2xl border border-slate-800 shadow-[0_0_40px_rgba(0,0,0,0.5)]"
           >
-            <form className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="text-sm text-slate-400">Name</label>
-                  <input type="text" className="w-full bg-cyber-black/50 border border-slate-700 rounded-lg px-4 py-3 text-slate-200 focus:outline-none focus:border-cyber-primary focus:ring-1 focus:ring-cyber-primary transition-all" placeholder="John Doe" />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-sm text-slate-400">Email</label>
-                  <input type="email" className="w-full bg-cyber-black/50 border border-slate-700 rounded-lg px-4 py-3 text-slate-200 focus:outline-none focus:border-cyber-primary focus:ring-1 focus:ring-cyber-primary transition-all" placeholder="john@example.com" />
-                </div>
-              </div>
-              
-              <div className="space-y-2">
-                <label className="text-sm text-slate-400">Message</label>
-                <textarea rows={4} className="w-full bg-cyber-black/50 border border-slate-700 rounded-lg px-4 py-3 text-slate-200 focus:outline-none focus:border-cyber-primary focus:ring-1 focus:ring-cyber-primary transition-all resize-none" placeholder="Tell me about your project..."></textarea>
-              </div>
-
-              <button className="w-full bg-gradient-to-r from-cyber-primary to-cyber-secondary text-white font-bold py-4 rounded-lg shadow-lg hover:shadow-cyber-primary/25 hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-2">
-                Send Transmission <Send size={18} />
-              </button>
-            </form>
+            <ContactForm />
+            
           </motion.div>
 
         </div>
