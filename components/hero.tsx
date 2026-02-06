@@ -70,7 +70,7 @@ const Hero = () => {
         <div className="w-[350px] h-[350px] rounded-full bg-gradient-to-b from-cyber-dark to-cyber-black border-2 border-cyber-primary/50 relative overflow-hidden shadow-[0_0_50px_rgba(168,85,247,0.3)] flex items-center justify-center group z-10">
   
             <div 
-                className="absolute inset-0 bg-[url('/profile.jpg')] bg-cover bg-center opacity-90 group-hover:opacity-100 transition-all duration-500 group-hover:scale-110"
+                className="absolute inset-0 bg-[url('/avatar.jpg')] bg-cover bg-center opacity-90 group-hover:opacity-100 transition-all duration-500 group-hover:scale-110"
             ></div>
             <div className="absolute inset-0 bg-cyber-black/20 group-hover:bg-transparent transition-all duration-500"></div>
             </div>
