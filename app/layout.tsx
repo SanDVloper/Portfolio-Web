@@ -6,7 +6,7 @@ import Navbar from "../components/navbar"; // Pastikan path ini benar
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Santa Portfolio",
+  title: "SanDVloper",
   description: "Web Portfolio Cyber Theme",
 };
 

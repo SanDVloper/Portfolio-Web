@@ -4,35 +4,43 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ExternalLink, Github, Code, Cpu, Plane } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
+// Hapus import Image jika tidak dipakai, atau gunakan jika mau optimasi gambar
+// import Image from "next/image"; 
 
 const projects = [
   {
     title: "Fixed-Wing Racing Plane UAV",
     category: "Aeromodeling & Robotics",
-    description: "This project is a Fixed-Wing Racing Plane UAV, meticulously designed for the Aeromodeling & Robotics category. It combines aerodynamic efficiency with high-torque propulsion to achieve maximum velocity and agility.Developing specialized tilt-rotor UAV configurations using ArduPilot and Mission Planner. Focused on aerodynamics and telemetry optimization.",
-    image: "/MissionPlanner.png", // Ganti dengan foto drone Tuanku nanti
+    description: "This project is a Fixed-Wing Racing Plane UAV, meticulously designed for the Aeromodeling & Robotics category. It combines aerodynamic efficiency with high-torque propulsion.",
+    image: "/MissionPlanner.png",
     tech: ["Micro Controler", "Mission Planner", "Fusion 360"],
     icon: <Plane size={20} />,
-    color: "from-blue-500 to-cyan-500"
+    color: "from-blue-500 to-cyan-500",
+    link: "#", // Link kosong jika belum ada webnya
+    repo: "#"  // Link repository github
   },
   {
     title: "Smart Chicken Coop IoT",
     category: "Internet of Things",
     description: "Automated coop management system using ESP32 & ESP32-CAM. Features real-time monitoring, auto-feeding, and environmental control.",
-    image: "https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?q=80&w=1000&auto=format&fit=crop", // Ganti foto IoT
+    image: "https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?q=80&w=1000&auto=format&fit=crop",
     tech: ["ESP32", "C++", "IoT Platform"],
     icon: <Cpu size={20} />,
-    color: "from-emerald-500 to-green-500"
+    color: "from-emerald-500 to-green-500",
+    link: "#", 
+    repo: "#"
   },
   {
-    title: "Cyber Portfolio Web",
+    title: "Warung Alsan",
     category: "Web Development",
-    description: "A futuristic personal portfolio built with Next.js 14 and Tailwind CSS. Features custom animations, dark mode, and responsive design.",
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1000&auto=format&fit=crop",
+    description: "A smart cashier and stock management solution with dynamic product variants, streamlining bookkeeping to be effortless and transparent.",
+    image: "/Warung Alsan.png",
     tech: ["Next.js", "TypeScript", "Tailwind"],
     icon: <Code size={20} />,
-    color: "from-purple-500 to-pink-500"
+    color: "from-purple-500 to-pink-500",
+    // 👇 GANTI INI dengan link website Warung Alsan yang asli
+    link: "https://warung-alsan.vercel.app", 
+    repo: "https://github.com/SanDVloper/Warung-Alsan" // Ganti dengan link repo GitHub-nya
   }
 ];
 
@@ -65,28 +73,35 @@ const Portfolio = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.2 }}
-              className="group relative rounded-xl bg-cyber-dark border border-slate-800 hover:border-cyber-primary/50 transition-all duration-300 overflow-hidden hover:shadow-[0_0_30px_rgba(168,85,247,0.15)]"
+              className="group relative rounded-xl bg-cyber-dark border border-slate-800 hover:border-cyber-primary/50 transition-all duration-300 overflow-hidden hover:shadow-[0_0_30px_rgba(168,85,247,0.15)] flex flex-col"
             >
               
-              <div className="h-48 overflow-hidden relative">
-                <div className={`absolute inset-0 bg-gradient-to-t ${project.color} opacity-20 z-10 group-hover:opacity-0 transition-opacity duration-300`}></div>
-                <img 
-                  src={project.image} 
-                  alt={project.title} 
-                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
-                />
-                
-                <div className="absolute top-4 right-4 z-20 bg-cyber-black/80 backdrop-blur-md px-3 py-1 rounded-full border border-slate-700 flex items-center gap-2 text-xs font-medium text-slate-200">
-                  {project.icon}
-                  {project.category}
+              {/* BAGIAN GAMBAR (Bisa diklik) */}
+              <Link href={project.link} target="_blank" className="cursor-pointer">
+                <div className="h-48 overflow-hidden relative">
+                  <div className={`absolute inset-0 bg-gradient-to-t ${project.color} opacity-20 z-10 group-hover:opacity-0 transition-opacity duration-300`}></div>
+                  <img 
+                    src={project.image} 
+                    alt={project.title} 
+                    className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                  />
+                  
+                  <div className="absolute top-4 right-4 z-20 bg-cyber-black/80 backdrop-blur-md px-3 py-1 rounded-full border border-slate-700 flex items-center gap-2 text-xs font-medium text-slate-200">
+                    {project.icon}
+                    {project.category}
+                  </div>
                 </div>
-              </div>
+              </Link>
 
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-slate-100 mb-2 group-hover:text-cyber-primary transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-slate-400 text-sm mb-4 line-clamp-3">
+              <div className="p-6 flex flex-col flex-grow">
+                {/* BAGIAN JUDUL (Bisa diklik) */}
+                <Link href={project.link} target="_blank" className="cursor-pointer block w-fit">
+                    <h3 className="text-xl font-bold text-slate-100 mb-2 group-hover:text-cyber-primary transition-colors">
+                    {project.title}
+                    </h3>
+                </Link>
+
+                <p className="text-slate-400 text-sm mb-4 line-clamp-3 flex-grow">
                   {project.description}
                 </p>
 
@@ -98,16 +113,20 @@ const Portfolio = () => {
                   ))}
                 </div>
 
-                <div className="flex items-center justify-between pt-4 border-t border-slate-800/50">
-                  <Link href="#" className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
+                <div className="flex items-center justify-between pt-4 border-t border-slate-800/50 mt-auto">
+                  {/* Tombol GitHub */}
+                  <Link href={project.repo} target="_blank" className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors z-20">
                     <Github size={16} /> Code
                   </Link>
-                  <Link href="#" className="flex items-center gap-2 text-sm text-cyber-secondary hover:text-cyber-primary transition-colors">
+                  
+                  {/* Tombol Live Demo */}
+                  <Link href={project.link} target="_blank" className="flex items-center gap-2 text-sm text-cyber-secondary hover:text-cyber-primary transition-colors z-20">
                     Live Demo <ExternalLink size={16} />
                   </Link>
                 </div>
               </div>
 
+              {/* Efek Border Hover (Hiasan) */}
               <div className="absolute inset-0 border-2 border-transparent group-hover:border-cyber-primary/30 rounded-xl pointer-events-none transition-all duration-300"></div>
             </motion.div>
           ))}
